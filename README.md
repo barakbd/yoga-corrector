@@ -1,5 +1,7 @@
 # Yoga Coach
 
+**Live app: https://barakbd.github.io/yoga-corrector/** (open in Chrome on Android, then add it to your home screen)
+
 A single-page PWA that watches you through the phone camera and gives spoken corrections against an instructor in a YouTube video.
 
 ## How it works

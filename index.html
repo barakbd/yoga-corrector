@@ -13,6 +13,12 @@
   button { background: #3a7; color: #fff; border: 0; border-radius: 6px; }
   button.secondary { background: #345; }
   button.danger { background: #a43; }
+  details { background: #1b1b1b; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; font-size: 15px; line-height: 1.4; }
+  summary { cursor: pointer; font-weight: bold; }
+  details h3 { margin: 12px 0 4px; font-size: 16px; color: #3a7; }
+  details p, details ol { margin: 4px 0; }
+  details ol { padding-left: 20px; }
+  .note { color: #aaa; font-size: 13px; }
   label { display: block; margin-top: 8px; font-size: 14px; }
   #player { width: 100%; aspect-ratio: 16/9; background: #000; }
   #player iframe { width: 100%; height: 100%; }
@@ -23,6 +29,24 @@
 </head>
 <body>
   <h2>Yoga Coach</h2>
+  <details id="help" open>
+    <summary>What this does and how to use it</summary>
+    <p>Follow a YouTube yoga class while your phone camera watches you. At each pose the video pauses, gives you a few seconds to get into position, and a voice tells you what to adjust compared with the instructor.</p>
+    <h3>Step 1: Load a video</h3>
+    <p>Paste a YouTube link and tap <b>Load video</b>. Videos you have already prepared show up as buttons below it. The app keeps the 3 most recent.</p>
+    <h3>Step 2: Prep (once per video)</h3>
+    <p>Tap <b>Prep</b> and choose to share <b>this tab</b>. The video plays from the start while the app finds the instructor's held poses and saves their joint angles on your device. Tap <b>Stop capture</b> when it ends, or let it run to the end.</p>
+    <p class="note">Prep needs screen sharing: it works in Chrome on Android and on desktop, not in iPhone Safari. If no poses are found, the video may be protected and captured as black.</p>
+    <h3>Step 3: Practice</h3>
+    <ol>
+      <li>Prop your phone a few feet away so your whole body is in view, with good light.</li>
+      <li>Set how many seconds you want to settle into each pose.</li>
+      <li>Tap <b>Start practice</b> and allow the camera.</li>
+      <li>At each pose the video pauses. Get into position, hold still, and listen to the one or two corrections.</li>
+      <li>The video resumes by itself. Tap <b>Stop practice</b> any time.</li>
+    </ol>
+    <p class="note">Turn your volume up, since feedback is spoken. Your camera video stays on your phone. Angles are measured in 2D, so poses facing sideways or folded over may read less accurately. For personal use only.</p>
+  </details>
   <input id="url" placeholder="Paste YouTube link">
   <button id="load">Load video</button>
   <div id="saved"></div>
