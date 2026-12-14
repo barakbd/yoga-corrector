@@ -1,0 +1,8 @@
+{
+  "name": "yoga-corrector",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/poses.test.mjs"
+  }
+}

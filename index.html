@@ -8,57 +8,52 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Yoga Coach</title>
 <style>
-  body { font-family: sans-serif; margin: 0; padding: 12px; background: #111; color: #eee; }
-  input, button { font-size: 16px; padding: 10px; margin: 4px 0; width: 100%; box-sizing: border-box; }
-  button { background: #3a7; color: #fff; border: 0; border-radius: 6px; }
-  button.secondary { background: #345; }
+  body { font-family: sans-serif; margin: 0; padding: 12px; background: #111; color: #eee; max-width: 560px; margin-inline: auto; }
+  h1 { font-size: 22px; margin: 4px 0 8px; }
+  button, input { font-size: 16px; padding: 10px; box-sizing: border-box; }
+  button { background: #3a7; color: #fff; border: 0; border-radius: 6px; width: 100%; margin: 4px 0; }
+  button:disabled { background: #345; color: #889; }
   button.danger { background: #a43; }
+  .seq { display: block; text-align: left; background: #1b1b1b; border: 2px solid #1b1b1b; }
+  .seq.active { border-color: #3a7; }
+  .seq strong { display: block; }
+  .seq span { font-size: 13px; color: #aaa; }
   details { background: #1b1b1b; border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; font-size: 15px; line-height: 1.4; }
   summary { cursor: pointer; font-weight: bold; }
-  details h3 { margin: 12px 0 4px; font-size: 16px; color: #3a7; }
-  details p, details ol { margin: 4px 0; }
-  details ol { padding-left: 20px; }
+  details p, details ol, details ul { margin: 4px 0; }
+  details ol, details ul { padding-left: 20px; }
   .note { color: #aaa; font-size: 13px; }
-  label { display: block; margin-top: 8px; font-size: 14px; }
-  #player { width: 100%; aspect-ratio: 16/9; background: #000; }
-  #player iframe { width: 100%; height: 100%; }
-  video { width: 100%; background: #000; margin-top: 8px; }
-  #status { padding: 8px; background: #222; border-radius: 6px; margin: 8px 0; min-height: 1.5em; }
-  #saved button { display: inline-block; width: auto; background: #234; padding: 6px 10px; border-radius: 12px; margin: 2px; font-size: 14px; }
+  label { display: block; margin: 10px 0 4px; font-size: 14px; }
+  input[type=number] { width: 90px; background: #222; color: #eee; border: 1px solid #456; border-radius: 6px; }
+  #now { font-size: 20px; font-weight: bold; min-height: 1.4em; margin-top: 8px; }
+  #status { padding: 10px; background: #222; border-radius: 6px; margin: 8px 0; min-height: 1.5em; }
+  video { width: 100%; background: #000; border-radius: 6px; transform: scaleX(-1); }
 </style>
 </head>
 <body>
-  <h2>Yoga Coach</h2>
-  <details id="help" open>
+  <h1>Yoga Coach</h1>
+  <details open>
     <summary>What this does and how to use it</summary>
-    <p>Follow a YouTube yoga class while your phone camera watches you. At each pose the video pauses, gives you a few seconds to get into position, and a voice tells you what to adjust compared with the instructor.</p>
-    <h3>Step 1: Load a video</h3>
-    <p>Paste a YouTube link and tap <b>Load video</b>. Videos you have already prepared show up as buttons below it. The app keeps the 3 most recent.</p>
-    <h3>Step 2: Prep (once per video)</h3>
-    <p>Tap <b>Prep</b> and choose to share <b>this tab</b>. The video plays from the start while the app finds the instructor's held poses and saves their joint angles on your device. Tap <b>Stop capture</b> when it ends, or let it run to the end.</p>
-    <p class="note">Prep needs screen sharing: it works in Chrome on Android and on desktop, not in iPhone Safari. If no poses are found, the video may be protected and captured as black.</p>
-    <h3>Step 3: Practice</h3>
+    <p>A pose coach that runs entirely in your browser. Your phone camera watches you, and a voice tells you what to adjust in each pose. There is no account, no server, and your camera video never leaves your phone.</p>
     <ol>
-      <li>Prop your phone a few feet away so your whole body is in view, with good light.</li>
-      <li>Set how many seconds you want to settle into each pose.</li>
-      <li>Tap <b>Start practice</b> and allow the camera.</li>
-      <li>At each pose the video pauses. Get into position, hold still, and listen to the one or two corrections.</li>
-      <li>The video resumes by itself. Tap <b>Stop practice</b> any time.</li>
+      <li>Pick one of the three sequences.</li>
+      <li>Tap <b>Start</b> and allow the camera. The first run downloads the pose model, so it needs a connection.</li>
+      <li>Prop your phone about six feet away. The sequence tells you whether to face the camera or turn sideways.</li>
+      <li>For each pose the coach names it and describes it. You get a few seconds to move into position.</li>
+      <li>Hold still. It checks your joint angles and says the one or two biggest fixes, then checks you again, up to three times, before moving on.</li>
+      <li><b>Skip</b> moves to the next pose. <b>Stop</b> ends the session.</li>
     </ol>
-    <p class="note">Turn your volume up, since feedback is spoken. Your camera video stays on your phone. Angles are measured in 2D, so poses facing sideways or folded over may read less accurately. For personal use only.</p>
+    <p class="note">Turn your volume up. Good light and a plain background help. Angles are measured in 2D from the camera, so the target angles are estimates and may need tuning. This is a form guide, not a judge of whether a pose is safe for your body. If you have an injury or pain, check with an instructor.</p>
   </details>
-  <input id="url" placeholder="Paste YouTube link">
-  <button id="load">Load video</button>
-  <div id="saved"></div>
-  <div id="player"></div>
-  <button id="prep" class="secondary">Prep: capture instructor (share this tab)</button>
+  <div id="sequences"></div>
   <label>Seconds to settle into each pose
-    <input id="settle" type="number" min="3" max="60" value="12">
+    <input id="settle" type="number" min="3" max="60" value="10">
   </label>
-  <button id="practice">Start practice</button>
+  <button id="start">Start</button>
+  <button id="skip" disabled>Skip this pose</button>
+  <div id="now"></div>
   <div id="status">Ready.</div>
   <video id="cam" autoplay playsinline muted></video>
-  <video id="cap" autoplay playsinline muted style="display:none"></video>
   <script type="module" src="app.js"></script>
 </body>
 </html>

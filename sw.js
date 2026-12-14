@@ -1,5 +1,7 @@
-const CACHE = "yoga-coach-v2";
-const SHELL = ["./", "index.html", "app.js", "manifest.json", "icon.svg"];
+const CACHE = "yoga-coach-v3";
+const SHELL = ["./", "index.html", "app.js", "poses.js", "manifest.json", "icon.svg"];
+// Pinned, versioned files from these hosts are cached after first use so the app works offline.
+const CDN_HOSTS = ["cdn.jsdelivr.net", "storage.googleapis.com"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)));
@@ -11,9 +13,21 @@ self.addEventListener("activate", (e) => {
   self.clients.claim();
 });
 
-// App shell: cache first. Everything else (YouTube, MediaPipe CDN) goes straight to the network.
 self.addEventListener("fetch", (e) => {
+  if (e.request.method !== "GET") return;
   const url = new URL(e.request.url);
-  if (url.origin !== location.origin) return;
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request)));
+  const sameOrigin = url.origin === location.origin;
+  if (!sameOrigin && !CDN_HOSTS.includes(url.hostname)) return;
+  e.respondWith(
+    caches.match(e.request).then((hit) => {
+      if (hit) return hit;
+      return fetch(e.request).then((res) => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy));
+        }
+        return res;
+      });
+    })
+  );
 });
